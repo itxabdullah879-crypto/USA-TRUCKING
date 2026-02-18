@@ -1,0 +1,263 @@
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { Input } from "../components/ui/input";
+import { Textarea } from "../components/ui/textarea";
+import { Label } from "../components/ui/label";
+import { Phone, Mail, MessageCircle, MapPin, Clock, CheckCircle2 } from "lucide-react";
+
+export function Contact() {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Form submission would go here
+    alert("Thank you for your message! We'll get back to you within 24 hours.");
+  };
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center">
+        <div className="premium-container">
+          <div className="max-w-6xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 italic">
+              Get In Touch
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-5xl mx-auto">
+              Have questions or ready to join our fleet? We're here to help. Reach out and our expert team will respond within 24 hours.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Methods */}
+      <section className="premium-section bg-gray-50 bg-radial-gradient">
+        <div className="premium-container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
+              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                <Phone className="w-10 h-10" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Call Us</h3>
+              <a href="tel:+1234567890" className="text-2xl font-black text-[#1E40AF] hover:text-[#FACC15] transition-colors">
+                (123) 456-7890
+              </a>
+              <p className="text-gray-600 mt-4 leading-relaxed font-medium">Mon-Fri: 8am - 8pm EST<br />24/7 Support for Active Drivers</p>
+            </Card>
+
+            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
+              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                <Mail className="w-10 h-10" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Email Us</h3>
+              <a href="mailto:info@usatruckdispatch.com" className="text-xl font-bold text-[#1E40AF] hover:text-[#FACC15] transition-colors break-all">
+                info@usatruckdispatch.com
+              </a>
+              <p className="text-gray-600 mt-4 leading-relaxed font-medium">We respond to all inquiries<br />within 24 hours.</p>
+            </Card>
+
+            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
+              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                <MessageCircle className="w-10 h-10" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">WhatsApp</h3>
+              <a href="https://wa.me/1234567890" className="text-2xl font-black text-[#1E40AF] hover:text-[#FACC15] transition-colors">
+                Chat with Us
+              </a>
+              <p className="text-gray-600 mt-4 leading-relaxed font-medium">Quick responses for drivers<br />out on the road.</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form & Info */}
+      <section className="premium-section bg-white">
+        <div className="premium-container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Contact Form */}
+            <div className="reveal-up">
+              <h2 className="text-3xl md:text-5xl font-black text-[#0F172A] mb-8 uppercase tracking-tighter">
+                Send Us a Message
+              </h2>
+              <div className="w-20 h-1.5 bg-[#FACC15] mb-10 rounded-full" />
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <Label htmlFor="firstName" className="font-bold mb-2 block">First Name *</Label>
+                    <Input
+                      id="firstName"
+                      placeholder="John"
+                      required
+                      className="py-6 border-gray-300 focus:border-[#1E40AF]"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="lastName" className="font-bold mb-2 block">Last Name *</Label>
+                    <Input
+                      id="lastName"
+                      placeholder="Doe"
+                      required
+                      className="py-6 border-gray-300 focus:border-[#1E40AF]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <Label htmlFor="phone" className="font-bold mb-2 block">Phone Number *</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="(123) 456-7890"
+                      required
+                      className="py-6 border-gray-300 focus:border-[#1E40AF]"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="email" className="font-bold mb-2 block">Email Address *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="john@example.com"
+                      required
+                      className="py-6 border-gray-300 focus:border-[#1E40AF]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="truckType" className="font-bold mb-2 block">Truck Type</Label>
+                  <select
+                    id="truckType"
+                    className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E40AF] transition-all"
+                  >
+                    <option value="">Select truck type</option>
+                    <option value="flatbed">Flatbed</option>
+                    <option value="stepdeck">Stepdeck</option>
+                    <option value="reefer">Reefer</option>
+                    <option value="dry-van">Dry Van</option>
+                    <option value="power-only">Power Only</option>
+                    <option value="hotshot">Hotshot</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <Label htmlFor="message" className="font-bold mb-2 block">Message *</Label>
+                  <Textarea
+                    id="message"
+                    placeholder="Tell us how we can help you..."
+                    required
+                    rows={5}
+                    className="mt-1 border-gray-300 focus:border-[#1E40AF]"
+                  />
+                </div>
+
+                <Button type="submit" size="lg" variant="primary" className="w-full py-8 text-xl">
+                  Send Message
+                </Button>
+              </form>
+            </div>
+
+            {/* Business Info */}
+            <div className="reveal-up">
+              <h2 className="text-3xl md:text-5xl font-black text-[#0F172A] mb-8 uppercase tracking-tighter">
+                Our Office
+              </h2>
+              <div className="w-20 h-1.5 bg-[#FACC15] mb-10 rounded-full" />
+
+              <Card className="p-10 mb-8 shadow-xl border-none bg-gray-50">
+                <div className="flex items-start space-x-6 mb-10">
+                  <div className="bg-[#1E40AF] text-white p-4 rounded-2xl shadow-lg">
+                    <MapPin className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Service Area</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed font-medium">
+                      We dispatch loads across all 48 contiguous United States. Wherever your truck runs, we can help.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-6">
+                  <div className="bg-[#1E40AF] text-white p-4 rounded-2xl shadow-lg">
+                    <Clock className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Business Hours</h3>
+                    <div className="text-gray-600 space-y-2 text-lg font-medium">
+                      <p><strong className="text-[#1E40AF]">Office:</strong> Mon-Fri, 8:00 AM - 8:00 PM EST</p>
+                      <p><strong className="text-[#1E40AF]">Emergency Support:</strong> 24/7 for active drivers</p>
+                      <p><strong className="text-[#1E40AF]">Weekend:</strong> Emergency support available</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-10 bg-[#1E40AF] text-white shadow-2xl border-none">
+                <h3 className="text-2xl font-black mb-6 flex items-center">
+                  <CheckCircle2 className="w-8 h-8 mr-3 text-[#FACC15]" />
+                  Quick Response Guarantee
+                </h3>
+                <ul className="space-y-4 text-blue-100 text-lg font-medium">
+                  <li className="flex items-start">
+                    <span className="mr-3 text-[#FACC15] font-black">✓</span>
+                    <span>Calls answered within 2 rings in office hours</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-3 text-[#FACC15] font-black">✓</span>
+                    <span>Email responses within 4 hours</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-3 text-[#FACC15] font-black">✓</span>
+                    <span>24/7 emergency support for partners</span>
+                  </li>
+                </ul>
+              </Card>
+
+              <div className="mt-8 p-8 bg-[#FACC15] rounded-3xl shadow-xl transform skew-x-1">
+                <div className="-skew-x-1">
+                  <h3 className="text-2xl font-black text-[#000] mb-4">Prefer to Talk?</h3>
+                  <p className="text-[#000] mb-6 text-lg font-medium leading-relaxed">
+                    Most drivers prefer a quick phone call. We're happy to answer all your questions.
+                  </p>
+                  <a href="tel:+1234567890">
+                    <Button className="w-full bg-[#000] text-white hover:bg-gray-800 py-8 text-xl font-black shadow-lg">
+                      <Phone className="w-6 h-6 mr-3" />
+                      (123) 456-7890
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="premium-section bg-gray-50 bg-geometric-shapes">
+        <div className="premium-container">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-[#0F172A] mb-4">
+              Serving Drivers Nationwide
+            </h2>
+            <div className="w-20 h-1.5 bg-[#FACC15] mx-auto mb-6 rounded-full" />
+            <p className="text-xl text-gray-600 max-w-5xl mx-auto leading-relaxed">
+              Dispatching loads across all 48 states. Your reliable partner on every mile.
+            </p>
+          </div>
+          <div className="bg-white rounded-[2rem] shadow-2xl overflow-hidden h-[30rem] border-4 border-white">
+            <iframe
+              title="USA Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25438834.347470745!2d-113.72286855!3d36.24217485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54eab584e432360b%3A0x1c3bb99243deb742!2sUnited%20States!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
