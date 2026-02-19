@@ -9,16 +9,16 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <h3 className="text-xl font-bold mb-4">
-              <span className="text-[#FACC15]">USA</span> Truck Dispatch
+              <span className="text-[#FACC15]">101</span> Solutions
             </h3>
             <p className="text-gray-300 mb-4">
               Professional truck dispatch services across all 48 states. Helping owner-operators and fleet owners maximize profits.
             </p>
             <div className="button-group">
-              <a href="tel:+1234567890" className="hover:text-[#FACC15] transition-colors">
+              <a href="tel:+1234567890" className="hover:text-[#FACC15] transition-colors" aria-label="Call 101 Solutions">
                 <Phone className="w-5 h-5" />
               </a>
-              <a href="mailto:info@usatruckdispatch.com" className="hover:text-[#FACC15] transition-colors">
+              <a href="mailto:info@101solutions.com" className="hover:text-[#FACC15] transition-colors" aria-label="Email 101 Solutions">
                 <Mail className="w-5 h-5" />
               </a>
               <a href="https://wa.me/1234567890" className="hover:text-[#FACC15] transition-colors">
@@ -65,27 +65,27 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link to="/services/semi-truck" className="text-gray-300 hover:text-[#FACC15] transition-colors">
-                  Semi Truck Dispatch
+                  Truck Dispatch Services
                 </Link>
               </li>
               <li>
                 <Link to="/services/flatbed" className="text-gray-300 hover:text-[#FACC15] transition-colors">
-                  Flatbed Dispatch
+                  Flatbed Dispatch Services
                 </Link>
               </li>
               <li>
                 <Link to="/services/reefer" className="text-gray-300 hover:text-[#FACC15] transition-colors">
-                  Reefer Dispatch
+                  Reefer Dispatch Services
                 </Link>
               </li>
               <li>
                 <Link to="/services/power-only" className="text-gray-300 hover:text-[#FACC15] transition-colors">
-                  Power Only Dispatch
+                  Power-Only Dispatch Services
                 </Link>
               </li>
               <li>
                 <Link to="/services/hotshot" className="text-gray-300 hover:text-[#FACC15] transition-colors">
-                  Hotshot Dispatch
+                  Hotshot Dispatch Services
                 </Link>
               </li>
             </ul>
@@ -108,8 +108,8 @@ export function Footer() {
                 <Mail className="w-5 h-5 mt-1 flex-shrink-0" />
                 <div>
                   <p className="text-gray-300">Email:</p>
-                  <a href="mailto:info@usatruckdispatch.com" className="hover:text-[#FACC15] transition-colors">
-                    info@usatruckdispatch.com
+                  <a href="mailto:info@101solutions.com" className="hover:text-[#FACC15] transition-colors">
+                    info@101solutions.com
                   </a>
                 </div>
               </li>
@@ -124,7 +124,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-          <p>&copy; {new Date().getFullYear()} USA Truck Dispatch. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} 101 Solutions. All rights reserved.</p>
         </div>
       </div>
     </footer>

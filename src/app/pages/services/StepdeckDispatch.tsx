@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { CheckCircle2, TrendingUp } from "lucide-react";
+import { SEOHead } from "../../components/SEOHead";
 
 export function StepdeckDispatch() {
   const benefits = [
@@ -15,6 +16,19 @@ export function StepdeckDispatch() {
 
   return (
     <div>
+      <SEOHead
+        title="Stepdeck Dispatch Services | 101 Solutions"
+        description="Specialized stepdeck dispatch for tall and oversized freight. Expert routing, permit coordination, and top-paying loads. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/services/stepdeck"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Stepdeck Dispatch Services",
+          "provider": { "@type": "Organization", "name": "101 Solutions" },
+          "description": "Specialized stepdeck dispatch for tall and oversized freight. Expert routing, permit coordination, and top-paying loads.",
+          "url": "https://YOUR_DOMAIN/services/stepdeck"
+        }}
+      />
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -34,7 +48,7 @@ export function StepdeckDispatch() {
               Expert dispatch for stepdeck operators handling tall and oversized freight. We find loads that maximize your specialized equipment's earning potential nationwide.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-12 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Today
               </Button>
             </Link>
@@ -102,7 +116,7 @@ export function StepdeckDispatch() {
             </div>
             <div className="block">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto">
+                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Today
                 </Button>
               </Link>
@@ -122,7 +136,7 @@ export function StepdeckDispatch() {
               Don't settle for standard rates on specialized equipment. Our stepdeck specialists are ready to secure your next high-paying oversized load.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Secure My Next Load
               </Button>
             </Link>

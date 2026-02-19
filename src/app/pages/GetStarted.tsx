@@ -4,12 +4,31 @@ import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { CheckCircle2, Truck, FileText, Rocket } from "lucide-react";
+import { SEOHead } from "../components/SEOHead";
+
+import { useState } from "react";
 
 export function GetStarted() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Form submission would go here
-    alert("Thank you! We'll contact you within 24 hours to get you set up and earning.");
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData.entries());
+
+    console.log("Get Started Form Data:", data);
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    setIsSubmitting(false);
+    setIsSuccess(true);
+
+    // Reset success after 5 seconds
+    setTimeout(() => setIsSuccess(false), 5000);
   };
 
   const steps = [
@@ -46,6 +65,11 @@ export function GetStarted() {
 
   return (
     <div>
+      <SEOHead
+        title="Get Started with Truck Dispatch | 101 Solutions"
+        description="Apply to work with 101 Solutions for truck dispatch services. Fast setup, no contracts. Owner-operators and small fleets welcome. Start earning more today."
+        canonical="https://YOUR_DOMAIN/get-started"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[30vh] flex items-center">
         <div className="premium-container">
@@ -54,7 +78,7 @@ export function GetStarted() {
               Get Started Today
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
-              Join hundreds of successful drivers earning more with USA Truck Dispatch
+              Join hundreds of successful drivers earning more with 101 Solutions
             </p>
           </div>
         </div>
@@ -225,12 +249,31 @@ export function GetStarted() {
 
                   {/* Submit */}
                   <div className="bg-gray-100 p-6 rounded-2xl">
-                    <p className="text-sm text-gray-600 mb-6">
-                      By submitting this form, you agree to be contacted by USA Truck Dispatch regarding our services. We value your privacy and will never share your information.
+                    <p className="text-sm text-gray-600 mb-6 font-medium">
+                      By submitting this form, you agree to be contacted by 101 Solutions regarding our services. We value your privacy and will never share your information.
                     </p>
-                    <Button type="submit" size="lg" variant="primary" className="w-full py-8 text-xl">
-                      Submit Application
+                    <Button
+                      type="submit"
+                      size="lg"
+                      variant="primary"
+                      className="w-full py-8 text-xl group relative overflow-hidden"
+                      disabled={isSubmitting}
+                    >
+                      <span className={`flex items-center justify-center transition-all duration-300 ${isSubmitting ? 'opacity-0' : 'opacity-100'}`}>
+                        {isSuccess ? 'Application Submitted!' : 'Submit Application'}
+                      </span>
+                      {isSubmitting && (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin" />
+                        </div>
+                      )}
                     </Button>
+                    {isSuccess && (
+                      <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded mt-4" role="alert">
+                        <p className="font-bold">Success!</p>
+                        <p>Thank you! We'll contact you within 24 hours to get you set up and earning.</p>
+                      </div>
+                    )}
                   </div>
                 </form>
               </Card>

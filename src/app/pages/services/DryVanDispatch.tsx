@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { CheckCircle2, TrendingUp } from "lucide-react";
+import { SEOHead } from "../../components/SEOHead";
 
 export function DryVanDispatch() {
   const benefits = [
@@ -15,6 +16,19 @@ export function DryVanDispatch() {
 
   return (
     <div>
+      <SEOHead
+        title="Dry Van Dispatch Services | 101 Solutions"
+        description="Dry van dispatch for owner-operators. We book high-volume general freight, drop-and-hook, and e-commerce loads with top-paying brokers. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/services/dry-van"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Dry Van Dispatch Services",
+          "provider": { "@type": "Organization", "name": "101 Solutions" },
+          "description": "Dry van dispatch for owner-operators. We book high-volume general freight, drop-and-hook, and e-commerce loads with top-paying brokers.",
+          "url": "https://YOUR_DOMAIN/services/dry-van"
+        }}
+      />
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -34,7 +48,7 @@ export function DryVanDispatch() {
               Expert dispatch for dry van operators. We keep you moving with consistent, high-paying general freight across all major lanes nationwide.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-12 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Today
               </Button>
             </Link>
@@ -102,7 +116,7 @@ export function DryVanDispatch() {
             </div>
             <div className="block">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto">
+                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Today
                 </Button>
               </Link>
@@ -122,7 +136,7 @@ export function DryVanDispatch() {
               Join the backbone of American freight. Our dry van specialists are ready to secure your next high-paying load and keep your truck moving.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get My Next Load
               </Button>
             </Link>

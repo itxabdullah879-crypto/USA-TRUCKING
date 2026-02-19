@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { CheckCircle2, TrendingUp } from "lucide-react";
+import { SEOHead } from "../../components/SEOHead";
 
 export function HotshotDispatch() {
   const benefits = [
@@ -15,6 +16,19 @@ export function HotshotDispatch() {
 
   return (
     <div>
+      <SEOHead
+        title="Hotshot Dispatch Services | 101 Solutions"
+        description="Hotshot dispatch for time-sensitive and expedited freight. Premium rates, quick turnarounds, and 24/7 urgent load access. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/services/hotshot"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Hotshot Dispatch Services",
+          "provider": { "@type": "Organization", "name": "101 Solutions" },
+          "description": "Hotshot dispatch for time-sensitive and expedited freight. Premium rates, quick turnarounds, and 24/7 urgent load access.",
+          "url": "https://YOUR_DOMAIN/services/hotshot"
+        }}
+      />
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -34,7 +48,7 @@ export function HotshotDispatch() {
               Professional dispatch for hotshot operators. We find time-sensitive, high-paying loads that maximize your earning potential and keep your equipment moving.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-12 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Today
               </Button>
             </Link>
@@ -105,7 +119,7 @@ export function HotshotDispatch() {
             </p>
             <div className="block">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto">
+                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Today
                 </Button>
               </Link>
@@ -125,7 +139,7 @@ export function HotshotDispatch() {
               Don't let your truck sit. Join the expedited freight leaders. Our hotshot specialists are ready to secure your next high-margin load.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Secure My Next Load
               </Button>
             </Link>

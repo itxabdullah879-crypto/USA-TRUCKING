@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 
 export function FloatingCTA() {
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+    <div className="fixed bottom-8 right-8 z-[9999] flex flex-col gap-4">
       {/* WhatsApp Button */}
       <a
         href="https://wa.me/1234567890"
@@ -13,10 +13,10 @@ export function FloatingCTA() {
       >
         <Button
           size="lg"
-          className="bg-[#25D366] hover:bg-[#25D366]/90 text-white rounded-full w-14 h-14 p-0 shadow-lg group-hover:scale-110 transition-transform magnetic"
+          className="bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full w-16 h-16 p-0 shadow-2xl group-hover:scale-110 transition-all duration-300 magnetic flex items-center justify-center border-2 border-white/20"
           title="Chat on WhatsApp"
         >
-          <MessageCircle className="w-6 h-6" />
+          <MessageCircle className="w-8 h-8" />
         </Button>
       </a>
 
@@ -24,10 +24,10 @@ export function FloatingCTA() {
       <a href="tel:+1234567890" className="group">
         <Button
           size="lg"
-          className="bg-[#1E40AF] hover:bg-[#1E40AF]/90 text-white rounded-full w-14 h-14 p-0 shadow-lg group-hover:scale-110 transition-transform magnetic"
+          className="bg-[#1E40AF] hover:bg-[#1e3a8a] text-white rounded-full w-16 h-16 p-0 shadow-2xl group-hover:scale-110 transition-all duration-300 magnetic flex items-center justify-center border-2 border-white/20"
           title="Call now"
         >
-          <Phone className="w-6 h-6" />
+          <Phone className="w-8 h-8" />
         </Button>
       </a>
     </div>

@@ -1,19 +1,77 @@
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { Phone, Mail, MessageCircle, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import { SEOHead } from "../components/SEOHead";
+
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Contact() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: "top 80%",
+          },
+          opacity: 0,
+          y: 40,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: "power3.out"
+        });
+      }
+    }, cardsRef);
+    return () => ctx.revert();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Form submission would go here
-    alert("Thank you for your message! We'll get back to you within 24 hours.");
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData.entries());
+
+    // Basic validation check
+    const requiredFields = ['firstName', 'lastName', 'phone', 'email', 'message'];
+    const isInvalid = requiredFields.some(field => !data[field]);
+
+    if (isInvalid) {
+      alert("Please fill in all required fields.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    console.log("Form Submission Data:", data);
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    setIsSubmitting(false);
+    setIsSuccess(true);
+
+    // Reset success after 5 seconds
+    setTimeout(() => setIsSuccess(false), 5000);
   };
 
   return (
     <div>
+      <SEOHead
+        title="Contact 101 Solutions | Get a Dispatch Consultation"
+        description="Contact 101 Solutions to get started with truck dispatch services. Call, email, or WhatsApp us—owner-operators and small fleets welcome."
+        canonical="https://YOUR_DOMAIN/contact"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center">
         <div className="premium-container">
@@ -31,39 +89,63 @@ export function Contact() {
       {/* Contact Methods */}
       <section className="premium-section bg-gray-50 bg-radial-gradient">
         <div className="premium-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
-              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
-                <Phone className="w-10 h-10" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Call Us</h3>
-              <a href="tel:+1234567890" className="text-2xl font-black text-[#1E40AF] hover:text-[#FACC15] transition-colors">
-                (123) 456-7890
-              </a>
-              <p className="text-gray-600 mt-4 leading-relaxed font-medium">Mon-Fri: 8am - 8pm EST<br />24/7 Support for Active Drivers</p>
-            </Card>
+          <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Call Us */}
+            <a
+              href="tel:1234567890"
+              className="block group h-full focus:outline-none"
+              aria-label="Call Us"
+            >
+              <Card className="h-full p-10 text-center transition-all duration-300 ease-out border-2 border-transparent hover:border-[#FACC15] shadow-lg group-hover:shadow-xl group-hover:scale-[1.05] cursor-pointer relative z-10 bg-white">
+                <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                  <Phone className="w-10 h-10" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 text-[#0F172A] group-hover:text-[#1E40AF] transition-colors">Call Us</h3>
+                <span className="text-2xl font-black text-[#1E40AF] group-hover:text-[#FACC15] transition-colors">
+                  (123) 456-7890
+                </span>
+                <p className="text-gray-600 mt-4 leading-relaxed font-medium">Mon-Fri: 8am - 8pm EST<br />24/7 Support for Active Drivers</p>
+              </Card>
+            </a>
 
-            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
-              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
-                <Mail className="w-10 h-10" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">Email Us</h3>
-              <a href="mailto:info@usatruckdispatch.com" className="text-xl font-bold text-[#1E40AF] hover:text-[#FACC15] transition-colors break-all">
-                info@usatruckdispatch.com
-              </a>
-              <p className="text-gray-600 mt-4 leading-relaxed font-medium">We respond to all inquiries<br />within 24 hours.</p>
-            </Card>
+            {/* Email Us */}
+            <a
+              href="mailto:info@101solutions.com"
+              className="block group h-full focus:outline-none"
+              aria-label="Email Us"
+            >
+              <Card className="h-full p-10 text-center transition-all duration-300 ease-out border-2 border-transparent hover:border-[#FACC15] shadow-lg group-hover:shadow-xl cursor-pointer relative z-10 bg-white">
+                <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                  <Mail className="w-10 h-10" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 text-[#0F172A] group-hover:text-[#1E40AF] transition-colors">Email Us</h3>
+                <span className="text-xl font-bold text-[#1E40AF] group-hover:text-[#FACC15] transition-colors break-all relative inline-block">
+                  info@101solutions.com
+                  <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-[#FACC15] transition-all duration-500 ease-in-out group-hover:w-full opacity-0 group-hover:opacity-100"></span>
+                </span>
+                <p className="text-gray-600 mt-4 leading-relaxed font-medium">We respond to all inquiries<br />within 24 hours.</p>
+              </Card>
+            </a>
 
-            <Card className="p-10 text-center hover:shadow-xl transition-all border-2 border-transparent hover:border-[#FACC15] group">
-              <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
-                <MessageCircle className="w-10 h-10" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#0F172A]">WhatsApp</h3>
-              <a href="https://wa.me/1234567890" className="text-2xl font-black text-[#1E40AF] hover:text-[#FACC15] transition-colors">
-                Chat with Us
-              </a>
-              <p className="text-gray-600 mt-4 leading-relaxed font-medium">Quick responses for drivers<br />out on the road.</p>
-            </Card>
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/1234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block group h-full focus:outline-none"
+              aria-label="Chat on WhatsApp"
+            >
+              <Card className="h-full p-10 text-center transition-all duration-300 ease-out border-2 border-transparent hover:border-[#FACC15] shadow-lg group-hover:shadow-2xl group-hover:-translate-y-2 cursor-pointer relative z-10 bg-white">
+                <div className="bg-[#1E40AF] text-white rounded-2xl p-5 w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-lg">
+                  <MessageCircle className="w-10 h-10" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 text-[#0F172A] group-hover:text-[#1E40AF] transition-colors">WhatsApp</h3>
+                <div className="inline-block bg-[#1E40AF] text-white px-8 py-3 rounded-full font-bold group-hover:bg-[#FACC15] group-hover:text-[#0F172A] transition-all duration-300 shadow-md group-hover:shadow-xl">
+                  Chat with Us
+                </div>
+                <p className="text-gray-600 mt-4 leading-relaxed font-medium">Quick answers efficiently<br />via WhatsApp.</p>
+              </Card>
+            </a>
           </div>
         </div>
       </section>

@@ -25,9 +25,9 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2" aria-label="101 Solutions – Home">
             <div className="text-2xl font-bold">
-              <span className="text-[#FACC15]">USA</span> Truck Dispatch
+              <span className="text-[#FACC15]">101</span> Solutions
             </div>
           </Link>
 
@@ -149,7 +149,7 @@ export function Header() {
                     <Link
                       key={service.path}
                       to={service.path}
-                      className="block text-sm hover:text-[#FACC15] transition-colors"
+                      className={`block text-sm hover:text-[#FACC15] transition-colors ${isActive(service.path) ? "text-[#FACC15] font-bold" : ""}`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {service.name}

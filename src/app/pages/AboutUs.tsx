@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Target, Users, Award, TrendingUp } from "lucide-react";
+import { SEOHead } from "../components/SEOHead";
 
 export function AboutUs() {
   const values = [
@@ -36,13 +37,18 @@ export function AboutUs() {
 
   return (
     <div>
+      <SEOHead
+        title="About 101 Solutions | Truck Dispatch Company"
+        description="Learn about 101 Solutions, a truck dispatch company built by truckers for truckers. Serving owner-operators and small fleets across all 48 states."
+        canonical="https://YOUR_DOMAIN/about"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center relative overflow-hidden">
         <div className="hero-gradient-bg opacity-30" />
         <div className="premium-container relative z-10">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 italic text-animate">
-              About USA Truck Dispatch
+              About 101 Solutions
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 leading-relaxed reveal-up">
               Professional dispatch services built by truckers, for truckers. We understand the road because we've been there.
@@ -59,7 +65,7 @@ export function AboutUs() {
             <div className="w-24 h-1.5 bg-[#FACC15] mx-auto mb-10 rounded-full reveal-up" />
             <div className="prose prose-xl max-w-none text-gray-700 space-y-8 leading-relaxed reveal-up">
               <p>
-                USA Truck Dispatch was founded by former truck drivers who understood the daily challenges of finding good loads, negotiating fair rates, and managing the endless paperwork that comes with being an owner-operator.
+                101 Solutions was founded by former truck drivers who understood the daily challenges of finding good loads, negotiating fair rates, and managing the endless paperwork that comes with being an owner-operator.
               </p>
               <p>
                 After years on the road, we realized that drivers shouldn't have to choose between driving their trucks and running their business. That's when we decided to create a dispatch service that would handle the business side so drivers could focus on what they do best – driving.
@@ -183,7 +189,7 @@ export function AboutUs() {
               Experience the difference of working with a dispatch team that truly cares about your success and your bottom line.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Today
               </Button>
             </Link>

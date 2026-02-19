@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Award
 } from "lucide-react";
+import { SEOHead } from "../components/SEOHead";
 
 export function WhyChooseUs() {
   const benefits = [
@@ -125,13 +126,18 @@ export function WhyChooseUs() {
 
   return (
     <div>
+      <SEOHead
+        title="Why Choose 101 Solutions | Truck Dispatch Services"
+        description="Discover why owner-operators and small fleets choose 101 Solutions for truck dispatch. Dedicated dispatchers, expert rate negotiation, and no forced contracts."
+        canonical="https://YOUR_DOMAIN/why-choose-us"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center relative overflow-hidden">
         <div className="hero-gradient-bg opacity-30" />
         <div className="premium-container relative z-10">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 italic leading-tight text-animate">
-              Why Choose USA Truck Dispatch?
+              Why Choose 101 Solutions?
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-5xl mx-auto reveal-up">
               The difference between just getting loads and maximizing your profit. We're your strategic partner on the road.
@@ -198,7 +204,7 @@ export function WhyChooseUs() {
                 <thead>
                   <tr className="bg-white/10">
                     <th className="px-10 py-8 text-2xl font-black uppercase tracking-tighter border-b border-white/10">Feature</th>
-                    <th className="px-10 py-8 text-2xl font-black uppercase tracking-tighter bg-[#1E40AF] text-white border-b border-[#1E40AF] text-center italic">USA Dispatch</th>
+                    <th className="px-10 py-8 text-2xl font-black uppercase tracking-tighter bg-[#1E40AF] text-white border-b border-[#1E40AF] text-center italic">101 Solutions</th>
                     <th className="px-10 py-8 text-2xl font-black uppercase tracking-tighter border-b border-white/10 text-center">Load Boards</th>
                     <th className="px-10 py-8 text-2xl font-black uppercase tracking-tighter border-b border-white/10 text-center">Others</th>
                   </tr>
@@ -302,12 +308,12 @@ export function WhyChooseUs() {
             </p>
             <div className="button-group justify-center">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto">
+                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Now
                 </Button>
               </Link>
               <a href="tel:+1234567890" className="w-full sm:w-auto">
-                <Button size="lg" variant="secondary" className="px-12 py-8 text-xl w-full">
+                <Button size="lg" variant="secondary" className="px-12 py-8 text-xl w-full hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   <Phone className="w-6 h-6 mr-3" />
                   Call Us Today
                 </Button>

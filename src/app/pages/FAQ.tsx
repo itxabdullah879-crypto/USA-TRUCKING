@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
+import { SEOHead } from "../components/SEOHead";
 
 export function FAQ() {
   const faqCategories = [
@@ -135,6 +136,11 @@ export function FAQ() {
 
   return (
     <div>
+      <SEOHead
+        title="FAQ | Truck Dispatch Services – 101 Solutions"
+        description="Answers to common questions about truck dispatch services, pricing, getting started, and how 101 Solutions works with owner-operators and small fleets."
+        canonical="https://YOUR_DOMAIN/faq"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center">
         <div className="premium-container">
@@ -193,12 +199,12 @@ export function FAQ() {
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link to="/contact">
-                <Button size="lg" variant="primary" className="w-full sm:w-auto px-12 py-8 text-xl">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Contact Us Now
                 </Button>
               </Link>
               <a href="tel:+1234567890">
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto px-12 py-8 text-xl">
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Call (123) 456-7890
                 </Button>
               </a>
@@ -218,7 +224,7 @@ export function FAQ() {
               No contracts, no hidden fees, no risk. Try us out today and experience the difference of professional dispatch.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Now
               </Button>
             </Link>

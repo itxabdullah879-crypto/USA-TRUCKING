@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { CheckCircle2, TrendingUp } from "lucide-react";
+import { SEOHead } from "../../components/SEOHead";
 
 export function PowerOnlyDispatch() {
   const benefits = [
@@ -15,6 +16,19 @@ export function PowerOnlyDispatch() {
 
   return (
     <div>
+      <SEOHead
+        title="Power-Only Dispatch Services | 101 Solutions"
+        description="Power-only dispatch for owner-operators pulling customer-owned trailers. Lower overhead, consistent loads, dedicated dispatcher. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/services/power-only"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Power-Only Dispatch Services",
+          "provider": { "@type": "Organization", "name": "101 Solutions" },
+          "description": "Power-only dispatch for owner-operators pulling customer-owned trailers. Lower overhead, consistent loads, dedicated dispatcher.",
+          "url": "https://YOUR_DOMAIN/services/power-only"
+        }}
+      />
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -34,7 +48,7 @@ export function PowerOnlyDispatch() {
               Specialized dispatch for power-only operations. We connect you with shippers who have their own trailers and need reliable power units nationwide.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-12 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Today
               </Button>
             </Link>
@@ -102,7 +116,7 @@ export function PowerOnlyDispatch() {
             </div>
             <div className="block">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto">
+                <Button size="lg" variant="primary" className="px-16 py-8 text-xl w-full sm:w-auto hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Today
                 </Button>
               </Link>
@@ -122,7 +136,7 @@ export function PowerOnlyDispatch() {
               Lower overhead, higher efficiency. Our power-only specialists are ready to connect you with trailer-ready freight today.
             </p>
             <Link to="/get-started">
-              <Button size="lg" variant="primary" className="px-16 py-8 text-xl">
+              <Button size="lg" variant="primary" className="px-16 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                 Get Started Now
               </Button>
             </Link>

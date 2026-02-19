@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { CheckCircle2, TrendingUp, DollarSign } from "lucide-react";
+import { SEOHead } from "../../components/SEOHead";
 
 export function SemiTruckDispatch() {
   const benefits = [
@@ -30,6 +31,19 @@ export function SemiTruckDispatch() {
 
   return (
     <div>
+      <SEOHead
+        title="Truck Dispatch Services for Owner-Operators | 101 Solutions"
+        description="Professional semi truck dispatch for owner-operators and small fleets. We book loads, negotiate rates, and handle paperwork across all 48 states. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/services/semi-truck"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Truck Dispatch Services for Owner-Operators",
+          "provider": { "@type": "Organization", "name": "101 Solutions" },
+          "description": "Professional semi truck dispatch for owner-operators and small fleets. We book loads, negotiate rates, and handle paperwork across all 48 states.",
+          "url": "https://YOUR_DOMAIN/services/semi-truck"
+        }}
+      />
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white min-h-[70vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -43,19 +57,19 @@ export function SemiTruckDispatch() {
         <div className="premium-container relative">
           <div className="max-w-6xl reveal-up">
             <h1 className="text-4xl md:text-6xl lg:text-8xl font-black mb-6 italic leading-tight uppercase tracking-tighter">
-              Semi Truck <span className="text-[#FACC15]">Dispatch</span>
+              Truck Dispatch <span className="text-[#FACC15]">Services</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-2xl font-medium">
               Professional dispatch for all semi truck types. We handle the complex logistics so you can focus on safe driving and maximizing your on-road earnings.
             </p>
             <div className="button-group">
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-12 py-8 text-xl">
+                <Button size="lg" variant="primary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   Get Started Now
                 </Button>
               </Link>
               <Link to="/pricing">
-                <Button size="lg" variant="secondary" className="px-12 py-8 text-xl">
+                <Button size="lg" variant="secondary" className="px-12 py-8 text-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   View Pricing
                 </Button>
               </Link>
@@ -165,8 +179,8 @@ export function SemiTruckDispatch() {
               </div>
 
               <Link to="/get-started">
-                <Button size="lg" variant="primary" className="px-16 py-8 text-2xl group shadow-2xl">
-                  Get Started Today
+                <Button size="lg" variant="primary" className="px-20 py-10 text-2xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
+                  Launch My Partnership
                 </Button>
               </Link>
             </div>

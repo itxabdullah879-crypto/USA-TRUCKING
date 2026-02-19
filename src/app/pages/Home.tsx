@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react";
 import { Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
+import { SEOHead } from "../components/SEOHead";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -13,10 +14,127 @@ import {
   Users,
   CheckCircle2,
   Phone,
-  MessageCircle
+  MessageCircle,
+  ChevronDown
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const homepageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://YOUR_DOMAIN/#webpage",
+  "name": "101 Solutions | Truck Dispatch Services in the USA",
+  "description": "Get reliable truck dispatch services for owner-operators and small fleets. We book loads, negotiate rates, and handle paperwork. Call 101 Solutions.",
+  "url": "https://YOUR_DOMAIN/",
+  "isPartOf": { "@id": "https://YOUR_DOMAIN/#organization" }
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a truck dispatch service do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A truck dispatch service helps carriers find and book loads, communicate with brokers, negotiate rates, confirm pickup/delivery details, and manage dispatch paperwork. The goal is to keep your truck moving with fewer gaps and less admin work so you can focus on driving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is dispatching worth it for owner-operators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For many owner-operators, dispatching is worth it when it saves time on load searching and broker calls, reduces deadhead with smarter lane planning, and improves consistency. The right dispatcher also helps keep paperwork organized and supports better day-to-day operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do truck dispatchers get paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dispatch services are commonly priced as a percentage of gross revenue or a flat weekly fee. The best option depends on your lanes, equipment type, and how many loads you run. Contact 101 Solutions for a clear breakdown based on your operation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you dispatch flatbed, dry van, reefer, and hotshot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—dispatching can be tailored by equipment type, lane preferences, and load requirements. Visit the service pages to see what's included for flatbed, dry van, reefer, and hotshot dispatch, or call to discuss your truck and lanes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you help with rate negotiation and broker communication?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dispatch support often includes broker calls, load confirmations, and rate negotiation aligned with your lane preferences and schedule. The goal is clarity and consistency—no surprises at pickup or delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can I get started?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many carriers can start quickly once your basic details are confirmed (equipment type, preferred lanes, and contact info). Use the call button to speak with 101 Solutions and we'll outline the fastest setup path for your operation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with small fleets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Small fleet dispatch typically focuses on keeping multiple trucks scheduled, reducing empty miles, and standardizing broker communication and paperwork. Call to discuss how many trucks you run and your preferred lanes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information do you need from me to dispatch loads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At minimum: equipment type, preferred lanes, your availability schedule, and best contact details. If you already have standard documents, we can work within your process. Call to confirm what you have and what we need."
+      }
+    }
+  ]
+};
+
+const faqs = [
+  {
+    q: "What does a truck dispatch service do?",
+    a: "A truck dispatch service helps carriers find and book loads, communicate with brokers, negotiate rates, confirm pickup/delivery details, and manage dispatch paperwork. The goal is to keep your truck moving with fewer gaps and less admin work so you can focus on driving."
+  },
+  {
+    q: "Is dispatching worth it for owner-operators?",
+    a: "For many owner-operators, dispatching is worth it when it saves time on load searching and broker calls, reduces deadhead with smarter lane planning, and improves consistency. The right dispatcher also helps keep paperwork organized and supports better day-to-day operations."
+  },
+  {
+    q: "How do truck dispatchers get paid?",
+    a: "Dispatch services are commonly priced as a percentage of gross revenue or a flat weekly fee. The best option depends on your lanes, equipment type, and how many loads you run. Contact 101 Solutions for a clear breakdown based on your operation."
+  },
+  {
+    q: "Do you dispatch flatbed, dry van, reefer, and hotshot?",
+    a: "Yes—dispatching can be tailored by equipment type, lane preferences, and load requirements. Visit the service pages to see what's included for flatbed, dry van, reefer, and hotshot dispatch, or call to discuss your truck and lanes."
+  },
+  {
+    q: "Can you help with rate negotiation and broker communication?",
+    a: "Yes. Dispatch support often includes broker calls, load confirmations, and rate negotiation aligned with your lane preferences and schedule. The goal is clarity and consistency—no surprises at pickup or delivery."
+  },
+  {
+    q: "How quickly can I get started?",
+    a: "Many carriers can start quickly once your basic details are confirmed (equipment type, preferred lanes, and contact info). Use the call button to speak with 101 Solutions and we'll outline the fastest setup path for your operation."
+  },
+  {
+    q: "Do you work with small fleets?",
+    a: "Yes. Small fleet dispatch typically focuses on keeping multiple trucks scheduled, reducing empty miles, and standardizing broker communication and paperwork. Call to discuss how many trucks you run and your preferred lanes."
+  },
+  {
+    q: "What information do you need from me to dispatch loads?",
+    a: "At minimum: equipment type, preferred lanes, your availability schedule, and best contact details. If you already have standard documents, we can work within your process. Call to confirm what you have and what we need."
+  }
+];
 
 export function Home() {
   const services = [
@@ -25,42 +143,48 @@ export function Home() {
       path: "/services/flatbed",
       icon: Truck,
       image: "/images/flatbed.jpg",
-      description: "Heavy equipment & oversized loads"
+      description: "Heavy equipment & oversized loads",
+      alt: "Flatbed dispatch service – heavy equipment transport"
     },
     {
       name: "Stepdeck",
       path: "/services/stepdeck",
       icon: Truck,
       image: "/images/stepdeck.jpg",
-      description: "Tall freight & specialized cargo"
+      description: "Tall freight & specialized cargo",
+      alt: "Stepdeck dispatch service – tall freight transport"
     },
     {
       name: "Reefer",
       path: "/services/reefer",
       icon: Truck,
       image: "/images/reefer.jpg",
-      description: "Temperature-controlled freight"
+      description: "Temperature-controlled freight",
+      alt: "Reefer dispatch service – temperature-controlled freight"
     },
     {
       name: "Dry Van",
       path: "/services/dry-van",
       icon: Truck,
       image: "/images/dryvan.jpg",
-      description: "General freight & consumer goods"
+      description: "General freight & consumer goods",
+      alt: "Dry van dispatch service – general freight"
     },
     {
       name: "Power Only",
       path: "/services/power-only",
       icon: Truck,
       image: "/images/poweronly.jpg",
-      description: "Pulling customer-owned trailers"
+      description: "Pulling customer-owned trailers",
+      alt: "Power-only dispatch service – pulling customer trailers"
     },
     {
       name: "Hotshot",
       path: "/services/hotshot",
       icon: Truck,
       image: "/images/hotshot.jpg",
-      description: "Time-sensitive expedited loads"
+      description: "Time-sensitive expedited loads",
+      alt: "Hotshot dispatch service – expedited freight"
     },
   ];
 
@@ -101,7 +225,7 @@ export function Home() {
     {
       name: "John Martinez",
       role: "Owner Operator",
-      content: "Since switching to USA Truck Dispatch, my revenue per mile increased by 20%. They find me consistent high-paying loads.",
+      content: "Since switching to 101 Solutions, my revenue per mile increased by 20%. They find me consistent high-paying loads.",
       rating: 5
     },
     {
@@ -157,6 +281,13 @@ export function Home() {
 
   return (
     <div className="overflow-hidden">
+      <SEOHead
+        title="101 Solutions | Truck Dispatch Services in the USA"
+        description="Get reliable truck dispatch services for owner-operators and small fleets. We book loads, negotiate rates, and handle paperwork. Call 101 Solutions."
+        canonical="https://YOUR_DOMAIN/"
+        jsonLd={[homepageJsonLd, faqJsonLd]}
+      />
+
       {/* Hero Section */}
       <section className="relative bg-[#0F172A] text-white overflow-hidden min-h-[90vh] flex items-center">
         {/* Floating Background Gradient */}
@@ -165,7 +296,7 @@ export function Home() {
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1734903251820-c781932299f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbWVyaWNhbiUyMHNlbWklMjB0cnVjayUyMGhpZ2h3YXl8ZW58MXx8fHwxNzcxMDE0OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Semi truck on highway"
+            alt="Dispatcher booking a freight load for an owner-operator"
             className="w-full h-full object-cover opacity-40 parallax image-reveal"
             data-parallax-speed="0.15"
           />
@@ -174,23 +305,23 @@ export function Home() {
         <div className="relative z-10 premium-container" ref={heroRef}>
           <div className="max-w-5xl">
             <h1 className="hero-title text-animate text-4xl md:text-5xl lg:text-7xl font-bold mb-6 italic leading-tight text-white drop-shadow-md">
-              Professional Truck Dispatch Services Across All 48 States
+              Truck Dispatch Services in the USA | 101 Solutions
             </h1>
             <p className="hero-desc text-xl md:text-2xl text-gray-100 mb-10 drop-shadow-sm font-medium leading-relaxed max-w-3xl">
-              We help owner-operators and fleet owners maximize profits with reliable, high-paying loads and 24/7 expert support.
+              We help owner‑operators and small fleets book loads, negotiate rates, and handle dispatch paperwork—so you stay on the road. Call 101 Solutions to get started.
             </p>
             <div className="button-group">
-              <Link to="/get-started" className="w-full sm:w-auto hero-btn-anim">
-                <Button size="lg" variant="primary" className="w-full sm:w-auto magnetic">
-                  Get Started Today
-                </Button>
-              </Link>
               <a href="tel:+1234567890" className="w-full sm:w-auto hero-btn-anim">
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto magnetic hover:scale-105 hover:shadow-xl transition-all duration-300">
                   <Phone className="w-5 h-5 mr-2" />
-                  Call Now
+                  Call for Dispatch Setup
                 </Button>
               </a>
+              <Link to="/get-started" className="w-full sm:w-auto hero-btn-anim">
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic hover:scale-105 hover:shadow-xl transition-all duration-300">
+                  Request Dispatch Setup
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -230,7 +361,7 @@ export function Home() {
         <div className="premium-container relative z-10">
           <div className="reveal-up text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F172A] mb-4">
-              Our Dispatch Services
+              Dispatch Services for Owner‑Operators and Small Fleets
             </h2>
             <div className="w-20 h-1.5 bg-[#FACC15] mx-auto mb-6 rounded-full" />
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -242,7 +373,7 @@ export function Home() {
               <Link key={service.path} to={service.path} className="service-card group stagger-item">
                 <Card className="h-full border-2 p-0 shadow-sm card">
                   <div className="card-image relative overflow-hidden">
-                    <img src={service.image} alt={service.name} className="service-card-img" />
+                    <img src={service.image} alt={service.alt} className="service-card-img" />
                     <div className="service-card-overlay" />
                   </div>
                   <div className="card-content">
@@ -256,15 +387,24 @@ export function Home() {
               </Link>
             ))}
           </div>
+
+          {/* Service Areas */}
+          <div className="reveal-up text-center mt-12">
+            <p className="text-gray-600 text-lg">
+              Serving owner‑operators across{" "}
+              <strong>Texas, California, Florida, Illinois, Georgia, and New Jersey</strong>{" "}
+              — and nationwide by request.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Pricing Snapshot */}
+      {/* What You Get With 101 Solutions */}
       <section className="premium-section bg-white bg-geometric-shapes" ref={pricingRef}>
         <div className="premium-container">
           <div className="reveal-up text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F172A] mb-4">
-              Transparent Pricing
+              What You Get With 101 Solutions
             </h2>
             <div className="w-20 h-1.5 bg-[#FACC15] mx-auto mb-6 rounded-full" />
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -298,12 +438,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
+      {/* Why Choose 101 Solutions */}
       <section className="premium-section bg-gray-50 bg-radial-gradient" ref={featuresRef}>
         <div className="premium-container">
           <div className="reveal-up text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F172A] mb-4">
-              Why Choose USA Truck Dispatch?
+              Why Choose 101 Solutions?
             </h2>
             <div className="w-20 h-1.5 bg-[#FACC15] mx-auto mb-6 rounded-full" />
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -362,6 +502,33 @@ export function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="premium-section bg-gray-50 bg-radial-gradient">
+        <div className="premium-container">
+          <div className="reveal-up text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F172A] mb-4">
+              FAQs About Truck Dispatch Services
+            </h2>
+            <div className="w-20 h-1.5 bg-[#FACC15] mx-auto mb-6 rounded-full" />
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Common questions from owner-operators and small fleet owners.
+            </p>
+          </div>
+          <div className="max-w-4xl mx-auto space-y-4 stagger-reveal">
+            {faqs.map((faq, index) => (
+              <details key={index} className="stagger-item group bg-white border-2 border-gray-100 rounded-2xl px-8 shadow-sm hover:border-[#FACC15] transition-all">
+                <summary className="flex items-center justify-between py-6 cursor-pointer text-xl font-bold text-[#0F172A] hover:text-[#1E40AF] transition-colors list-none">
+                  {faq.q}
+                  <ChevronDown className="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="text-gray-700 text-lg leading-relaxed pb-6">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
       <section className="premium-section bg-[#1E40AF] text-white overflow-hidden">
         {/* Parallax Background Truck */}
         <div className="absolute inset-0 opacity-10 parallax" data-parallax-speed="-0.1">
@@ -371,30 +538,31 @@ export function Home() {
         <div className="relative z-10 premium-container text-center">
           <div className="reveal-up">
             <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-6 drop-shadow-md leading-tight">
-              Start Earning More Today
+              Call Now for a Dispatch Consultation
             </h2>
             <p className="text-xl md:text-2xl mb-12 text-blue-100 font-medium max-w-4xl mx-auto">
-              Join hundreds of satisfied drivers who trust us with their dispatch needs. No forced contracts, just high-paying loads.
+              Owner‑operators and small fleets welcome. No forced contracts, just high-paying loads and dedicated support.
             </p>
             <div className="button-group justify-center">
-              <Link to="/get-started" className="w-full sm:w-auto">
-                <Button size="lg" variant="primary" className="w-full sm:w-auto px-12 magnetic">
-                  Get Started Now
-                </Button>
-              </Link>
-              <a href="tel:+1234567890" className="w-full sm:w-auto">
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic">
+              <a href="tel:+1234567890" className="w-full sm:w-auto" aria-label="Call 101 Solutions for dispatch setup">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto px-12 magnetic hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   <Phone className="w-5 h-5 mr-2" />
-                  (123) 456-7890
+                  Call Now
                 </Button>
               </a>
-              <a href="https://wa.me/1234567890" className="w-full sm:w-auto">
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic">
+              <Link to="/get-started" className="w-full sm:w-auto">
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic hover:scale-105 hover:shadow-2xl transition-all duration-300">
+                  Request Dispatch Setup
+                </Button>
+              </Link>
+              <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto magnetic hover:scale-105 hover:shadow-2xl transition-all duration-300">
                   <MessageCircle className="w-5 h-5 mr-2" />
                   WhatsApp
                 </Button>
               </a>
             </div>
+            <p className="text-blue-200 mt-6 text-sm">Fast response during business hours.</p>
           </div>
         </div>
       </section>

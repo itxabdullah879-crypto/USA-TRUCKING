@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { SEOHead } from "../components/SEOHead";
 
 export function Pricing() {
   const pricingPlans = [
@@ -75,6 +76,11 @@ export function Pricing() {
 
   return (
     <div>
+      <SEOHead
+        title="Truck Dispatch Pricing | 101 Solutions – No Hidden Fees"
+        description="Simple, transparent dispatch pricing for owner-operators. Pay only per load dispatched—no setup fees, no contracts, no monthly minimums. See rates at 101 Solutions."
+        canonical="https://YOUR_DOMAIN/pricing"
+      />
       {/* Hero Section */}
       <section className="bg-[#0F172A] text-white min-h-[40vh] flex items-center relative overflow-hidden">
         <div className="hero-gradient-bg opacity-30" />
@@ -93,13 +99,14 @@ export function Pricing() {
         <div className="premium-container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 stagger-reveal">
             {pricingPlans.map((plan, index) => (
-              <Card key={index} className="stagger-item p-10 hover:shadow-xl transition-shadow border-2 hover:border-[#FACC15]">
+              <Card key={index} className="stagger-item group p-10 hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#FACC15] bg-white cursor-pointer relative overflow-hidden" onClick={() => window.location.href = '/get-started'}>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1E40AF] opacity-0 group-hover:opacity-5 -mr-12 -mt-12 rounded-full transition-all duration-500 group-hover:scale-150" />
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold text-[#0F172A] mb-2">{plan.type}</h3>
+                  <h3 className="text-2xl font-bold text-[#0F172A] mb-2 group-hover:text-[#1E40AF] transition-colors">{plan.type}</h3>
                   <p className="text-gray-600 mb-6">{plan.description}</p>
-                  <div className="text-6xl font-black text-[#1E40AF] mb-2">{plan.rate}</div>
+                  <div className="text-6xl font-black text-[#1E40AF] mb-2 group-hover:text-[#FACC15] transition-colors">{plan.rate}</div>
                   <p className="text-sm text-gray-600 font-bold uppercase tracking-wider">Per load dispatched</p>
-                  <div className="mt-6 bg-[#FACC15] text-[#000] py-2 px-6 rounded-full inline-block magnetic">
+                  <div className="mt-6 bg-[#FACC15] text-[#000] py-2 px-6 rounded-full inline-block group-hover:scale-105 transition-transform magnetic">
                     <p className="font-bold">Typical RPM: {plan.rpm}</p>
                   </div>
                 </div>
@@ -112,8 +119,8 @@ export function Pricing() {
                   ))}
                 </ul>
                 <Link to="/get-started">
-                  <Button variant="outline" className="w-full magnetic">
-                    Get Started
+                  <Button variant="primary" className="w-full py-6 font-bold group-hover:scale-[1.02] transition-transform">
+                    Get Started Now
                   </Button>
                 </Link>
               </Card>
